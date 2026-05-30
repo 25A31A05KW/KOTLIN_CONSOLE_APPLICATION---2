@@ -1,0 +1,101 @@
+fun main() {
+    println("TO DO LIST CONSOLE PROJECT")
+    println("WELCOME TO TO DO LIST APP")
+    var list = mutableListOf<String>()
+    var bool: Boolean = true
+    do {
+        println("1.ADD\n2.DELTETE\n3.VIEW\n4.EXIT\n")
+        print("SELECT AN OPTION TO GO AHEAD : ")
+        var option = readln().toIntOrNull()
+        if(option==null)
+            println("PLEASE ENTER VALID OPTION")
+        when (option) {
+            1 -> addList(list)
+            2 -> deleteList(list)
+            3 -> viewList(list)
+            4 ->  {
+                println("CLOSED")
+                break
+            }
+            else -> println("INVALID OPTION")
+        }
+        println("OPTION AGAIN?")
+        println("PRESS 1 TO CONTINUE OR 0 TO STOP")
+        var cont = readln().toIntOrNull()
+        if(cont==null)
+            println("ENTER CORRECT OPTION 1 OR 0")
+        if(cont == 1)
+            bool = true
+        else
+            bool = false
+    }
+    while(bool)
+}
+fun addList(a: MutableList<String>): MutableList<String> {
+    var bool: Boolean = true
+    var i = 1
+    do {
+        println("---ENTER TO DO ACTIVITIES---")
+        print("$i. ")
+        var element =  readLine()?.toString()
+        if (element == null)
+            println("NO ELEMENT")
+        else {
+            a.add(element)
+            i++
+            println("ELEMENT ADDED")
+        }
+       println(" ADD ANOTHER ACTIVITY ?")
+        println("PRESS 1 TO CONTINUE OR 0 TO STOP")
+        var choice = readln().toInt()
+        if(choice==1) {
+            bool = true
+
+        }
+        else
+            bool = false
+    }
+        while(bool)
+        return a
+}
+fun deleteList(b: MutableList<String>): MutableList<String> {
+   var bool: Boolean = true
+    do {
+        println("SELECTED DELETE OPTION")
+        if (b.isEmpty()) {
+            println("THERE IS NOTHING TO DELETE")
+            break
+        }
+
+        print("ENTER WHICH ACTIVITY TO DELETE : ")
+        var item = readLine()
+
+            if (b.contains(item)) {
+               b.remove(item)
+                println("ITEM DELETED")
+            } else {
+                println("NO SUCH ITEM TO DELETE")
+            }
+
+        println("DELTE AN ANOTHER ACTIVITY ? ")
+        println("PRESS 1 TO DELETE AGAIN OR 0 TO STOP")
+        var option = readln().toInt()
+        if(option == 1)
+            bool = true
+        else
+            bool = false
+    }
+        while(bool)
+        return b
+}
+fun viewList(c: MutableList<String>){
+    if(c.isEmpty()) {
+        println("NOTHING TO SHOW")
+       return
+    }
+    var j = 1
+    for(i in c) {
+        println("$j.$i")
+        j++
+    }
+}
